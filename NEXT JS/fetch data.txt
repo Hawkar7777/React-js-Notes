@@ -1,0 +1,17 @@
+ema azanen by default component la NEXTJS server componenta kawata natwanen hook bakar benen gar bmanawe bakery benen dabe bekayn ba client component bo aw mabastash "use client" daxayna sare sar loya la counter ta3ref krawa
+
+
+export default async function Page(){
+const res = fetch('www..')
+const data = res.json();
+
+<Counter data={data}/>
+
+return <ul>
+	<li>{data.name}</li>
+	<ul>
+
+}
+
+"use client"
+export function Counter({data}){...}

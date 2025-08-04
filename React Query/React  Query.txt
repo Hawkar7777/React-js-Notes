@@ -1,0 +1,65 @@
+Used for remote state management
+
+DATA stored in cache
+
+means if we have to component A and B if request for a place then B did not need request for that cause stored in cache
+
+automatic Loading and error state
+
+automatic re-fetching to keep state synced
+
+offline support
+
+
+npm i @tanstack/react-query@latest
+
+create a place where data live then provided
+
+const queryClient = new QueryClient(
+{
+defaultOptions: {
+queries: {
+staleTime:60 * 1000,
+}
+}
+}
+)
+
+
+THEN PROVIDE TO APP MEANS WRAP AROUND APP
+
+
+
+<QueryClientProvider client={queryClient}>
+
+</QueryClientProvider>
+
+
+
+// WE HAVE DEV TOOLS
+
+npm i @tanstack/react-query-devtool
+
+la naw amay sar dayne
+
+<QueryClientProvider client={queryClient}>
+<ReactQueryDevTools initialIsOpen={false} />
+</QueryClientProvider>
+
+
+
+👉 React Query just released version 5, introducing only a few small changes.
+
+To follow this project, please make sure to install version 4 as I showed you in the previous video:
+
+npm i @tanstack/react-query@4
+
+
+
+👉 If you want to use React Query v5, there are only two small things to change in the project:
+
+isLoading is now called isPending
+
+The cacheTime option is now called gcTime
+
+

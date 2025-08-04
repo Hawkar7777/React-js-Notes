@@ -1,0 +1,44 @@
+FETCH DATA USEING REACT ROUTER LOADER
+
+1) create loader function
+2) provide in App means  loader:menuLoader..
+3) useLoaderData in page you want get means loader function page
+
+
+
+import loader as menuLoader from ./menu
+
+const router = createBrowserRouter([
+{
+element:<AppLayout />,
+children: [
+{
+path:'/menu',
+element:<Menu />,
+loader:menuLoader,
+}
+]
+},
+
+])
+
+amaa page menu
+
+
+function Menu(){
+const menu = useLoaderData();
+console.log(menu)
+}
+
+// convention name is loader
+export  async function loader(){
+const menu = await getMenu()
+return Menu;
+}
+
+gar la 7alate id habw bam Shewa dasw pe daga natwany useParams bakar bene labar away hook bas la component esh aka
+
+export async function getData({params}){
+const data = await getId(params.id)
+return data;
+}

@@ -1,0 +1,8 @@
+just declare that
+
+
+export async function generateMetadata({params}){
+const {id} = await getCabin(params.cabinid)
+
+return {title:`cabin ${id}`}
+}

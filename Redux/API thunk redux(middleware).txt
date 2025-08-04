@@ -1,0 +1,36 @@
+at first we need
+
+npm i redux-thunk
+
+then 
+
+import { thunk } from "redux-thunk";
+
+
+then apply to store 
+
+createStore(root, applyMiddleware(thunk));
+
+then we use in ACTION CREATOR for example:
+
+
+// ACTION CREATOR
+export function deposit(amount, currency) {
+  if (currency === "USD") return { type: "account/deposit", payload: amount };
+
+  return async function (dispatch, getState) {
+    const host = "api.frankfurter.app";
+    const res = await fetch(
+      `https://${host}/latest?amount=${amount}&from=${currency}&to=USD`
+    );
+    const data = await res.json();
+    const converted = data.rates.USD;
+
+    dispatch({ type: "account/deposit", payload: converted });
+  };
+}
+
+you see   return function(dispatch,getState){}
+
+la katy data nardn dispatch bakar de la jyaty return
+

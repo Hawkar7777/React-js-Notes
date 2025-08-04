@@ -1,0 +1,8 @@
+kaka next js by default statica wabzanm am pagea dabe ba dynamic 
+zor rwn nya shexw bmene
+
+xot bro bo cache la next js bgare
+
+export const revalidate = 0;
+noStore()
+

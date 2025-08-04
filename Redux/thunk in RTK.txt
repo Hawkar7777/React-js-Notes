@@ -1,0 +1,20 @@
+we use old one  but now dont export the function that you want be thunk
+
+
+export const { withdraw, loan, payLoan } = accountSlice.actions;
+
+// thunk but not in RTK way but completly fine if you did this in this way then remove export from above
+export function deposit(amount, currency) {
+  if (currency === "USD") return { type: "account/deposit", payload: amount };
+
+  return async function (dispatch, getState) {
+    const host = "api.frankfurter.app";
+    const res = await fetch(
+      `https://${host}/latest?amount=${amount}&from=${currency}&to=USD`
+    );
+    const data = await res.json();
+    const converted = data.rates.USD;
+
+    dispatch({ type: "account/deposit", payload: converted });
+  };
+}

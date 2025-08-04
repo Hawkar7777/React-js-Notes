@@ -1,0 +1,18 @@
+npm i redux
+ئێمە ئینیشیاڵ ستەیت و ڕیدیوسەر و ئەکشن کریەیتەرمان هەیە..
+
+بۆ ڕیدەکس 
+
+تەبعەن بۆ رێکخستن  بۆ نمونە
+
+accountReducer w customerReducer
+
+مان هەیە 
+
+دەچین فۆڵدەرێک دروس دەکەین بەناوی  
+features  account/accountSlice.js
+	  customer/customerSlice.js
+
+export default function accountReducer
+
+export action creator

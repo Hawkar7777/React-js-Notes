@@ -1,0 +1,5 @@
+ama bo entire applicationa am loading la parent dayne😍
+const navigate = useNavigation()
+const isLoading = navigate.state === 'loading'
+
+{isLoading && <Loading />}

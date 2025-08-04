@@ -1,0 +1,12 @@
+// ema azanen gar bmanawe lo nmwna navigatione bo hamw pagekaan awa la root layout daman dana 
+
+balam esa amanawe hande side navigation lo  dw page habe la naw account/reservations account/updateProfile
+
+awesh dachen layoute drws dakayn la naw foldery account
+
+export default function Layout({children}){
+return <div>
+<div><SideNav/></div>
+<div>{children}</div>
+</div>
+}

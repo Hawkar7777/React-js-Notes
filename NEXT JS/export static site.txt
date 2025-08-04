@@ -1,0 +1,8 @@
+agar hamw sitekaman static be awa la fily next config ama zyad dakayn output:'export'
+
+gar hamwe ssg be awa folder drws daka ba nawe out etr ba asany datwanen la vercel yan shweny ka upload kain 
+balam yak kesha haya awesh image ka pshany nada agar la vercel upload kayn awa esh daka chwnka aw api Image optimize bakar dene
+
+balam gar lawe upload nakayn awa dw halata yan image dakayn ba img yan cloud ordinary bakar denen
+
+atwany bnwse la google next static export etr daydozetawa 

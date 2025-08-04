@@ -1,0 +1,48 @@
+npm install react-hook-form
+
+const {register,handleSubmit,reset,getValues,formState} = useForm()
+
+
+const {errors} = formState()
+
+etr bam shewaza la form bakery bena
+
+errors?.name?.message
+
+const queryCleint = useQueryClient()
+
+const {isLoading,mutate} = useMutation({
+mutationFn:createCabin,
+onSuccess: () => {
+
+toast.success('cabin created successfully')
+
+qeuryClient.invalidateQueries({
+queryKey:['cabin']
+})
+reset()
+},
+
+onError: (err) => toast.error(err.message)	
+
+})
+
+
+function onSubmit(data){
+console.log(data) // datakan la obj
+mutate(data)
+}
+
+// ama zor useful nya chwnka forState bakar denen bo pshan any errro ema ama tanha bo logy console bakar denen
+function onError(error){
+console.log(error)
+}
+
+//error handling
+<form onSubmit={handleSubmit(onSubmit,onError)}>
+<label for='name'>Name: </label>
+<input id='name'  {...register('name',{
+required:'Name is required',
+validate: (value) => value <= getValues().price || 'discount should be less than regular price'
+})}  />
+</form>

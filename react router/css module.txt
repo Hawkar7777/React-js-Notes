@@ -1,0 +1,19 @@
+css module dache random id bo class zyad daka..
+
+for example if we have PageNav.jsx so his css module convention is PageNav.module.css
+
+la katy bakar henan dabe law pagay ka datawe css bakar bene ama bnwse
+
+import styles from './PageNav.module.css'
+
+aw kata hamw classakan la naw styles objectn
+
+enja gar bmanawe class unique nabe bo nmwna la halaty navigation damanawe bzanen kama page currently active awa 
+:global(.active) bakar denen TB: .active nawe classa
+
+
+function App(){
+return <div className={styles.nav>}>home<div>
+}
+
+

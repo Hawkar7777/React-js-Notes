@@ -1,0 +1,27 @@
+const router = createBrowserRouter([
+{
+element:<AppLayout />,
+children: [
+{
+path:'/',
+element:<Home />
+},
+{
+path:'/order/new',
+element:<CreateOrder />
+}
+{
+path:'/order/:orderId',
+element:<Order />
+}
+]
+},
+
+])
+
+APP layout is parent of all 
+
+
+function App(){
+return <RouterProvider router={router} />
+}

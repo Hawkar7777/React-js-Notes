@@ -1,0 +1,36 @@
+HOC componenteka ka componente waragreww return w enhanced taka
+
+ba withdaspedaka
+
+import React from "react";
+
+const App = () => {
+  // Higher-Order Component (HOC) using a function expression
+  const withMessage = function (WrappedComponent) {
+    return function (props) {
+      return (
+        <div>
+          <p>This is a message from HOC!</p>
+          <WrappedComponent {...props} />
+        </div>
+      );
+    };
+  };
+
+  // A simple component using a function expression
+  const Hello = function () {
+    return <h1>Hello World</h1>;
+  };
+
+  // Using the HOC to wrap the Hello component
+  const EnhancedHello = withMessage(Hello);
+
+  return (
+    <div>
+      {/* Render the wrapped component */}
+      <EnhancedHello />
+    </div>
+  );
+};
+
+export default App;

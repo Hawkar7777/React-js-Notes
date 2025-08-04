@@ -1,0 +1,20 @@
+npm run build 
+ama peman dale ka ch page dynamica w ch page statica 
+
+ema static w dynamic man haya static awaya ka la katy building drws bwa wata yakjar yan bleyn pre render bwa balam dynamic wa nya
+
+wata render nabwa wakw [cabinid]
+
+tab3an static alot better for performance 
+
+there is a way we can make dynamic to static but it depend, we use generateStaticParams
+
+export async function generateStaticParams(){
+const cabins = await getCabins()
+
+cons ids = cabins.map(cabin => {cabinid:String(cabin.id)})
+[{cabinid:"89"}.....]
+
+return ids;
+
+}

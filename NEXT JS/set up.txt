@@ -1,0 +1,16 @@
+npx create-next-app@latest the-wild-oasis
+
+
+filakan lanaw app foldern wakw page layout...
+
+
+esa amanawe route declare kayn banawe /cabins AW kata foldere ta3ref dakayn banawe cabins lanaw am file drws dakayan banawe page.js (small page.js)
+
+for example
+
+
+export default function Page(){
+return <h1>hello from cabins</h1>
+}
+
+ay gar bmanwe cabins/test aw kata nested bakar de wata cabins la naw am test dwaya page.js  

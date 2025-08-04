@@ -1,0 +1,23 @@
+na state dawe na handlce Click hhh xoy hamwe daka
+<Form method='POST'>
+	<input type='text' name='customer' />
+	<button>Order now</button>
+</Form>
+
+//convention is action
+export async function action({request}){
+    const formData = await request.formData();
+
+//beka ba obj
+    const data = Object.fromEntries(formData);
+
+//harshte return bkay datwany la regay useActionData() dast pe bga.. w la form pshany bay wakw error la shte most common use case is error..
+return null;
+}
+
+
+tab3an dabe lawla wakw loader w sht zyad krdbe wata
+import {action as orderAction} from ..
+{..
+action:orderAction
+}

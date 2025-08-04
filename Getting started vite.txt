@@ -1,0 +1,24 @@
+npm create vite@latest
+
+npm i after drag to vs code
+
+npm install --save-dev eslint vite-plugin-eslint eslint-plugin-react eslint-plugin-react-hooks
+
+
+then make file with these name   .eslintrc.json   the content be
+
+{
+  "extends": "react-app"
+}
+
+
+
+then in vite-config.js add these
+
+import eslint from "vite-plugin-eslint";
+
+ eslint() 
+
+
+then for run 
+npm run dev

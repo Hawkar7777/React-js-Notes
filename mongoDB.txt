@@ -1,0 +1,154 @@
+
+used to create db or switch if exist
+> use natours-test
+
+used to create collection and insert document to it and lagal drwskrdny har documente unique id haya automatic
+> db.tours.insertOne({name:"The forest hiker",price:297,rating:4.7})
+also we have insertMany in case we have more than one document
+
+
+db.tours.find() retrieves all documents from the tours collection. 
+>  db.tours.find()
+
+// show dbs    used  to show dbs  3 danayan default created 
+test> show dbs
+admin         40.00 KiB
+config        92.00 KiB
+local         40.00 KiB
+natours-test  80.00 KiB
+
+
+switched to db admin
+test> use admin
+admin>
+
+used to show collections
+natours-test> show collections
+tours
+
+
+insert many needed use [{},{}]
+natours-test> db.tours.insertMany([{name:"The sea explorer",price:497,rating:4.8},{name:"The snow Adventurer",price:997,rating:4.9,difficulty:"easy"}])
+
+
+Search for specific document(ama document awa dene)
+db.tours.find({name:"The forest hiker"})
+
+search ba rating ka bchwktr yan yaksan  la 500   when ever you see $ it means operator lte means less than or equal
+
+natours-test> db.tours.find({price:{$lte:500}})
+
+
+ama bas bo less
+natours-test> db.tours.find({price:{$lt:500}})
+
+
+price less than 500 (AND) rating greater or equal than 4.8
+natours-test> db.tours.find({price:{$lt:500},rating:{$gte:4.8}})
+
+
+for (OR)    db.tours.find({  $or:[ {},{} ]  })
+
+natours-test> db.tours.find({ $or:[ {price: {$lt:500} },{rating: {$gte: 4.8}} ] })
+
+// bam shewaza la searchaka kate data dagaretawa bas name dene wakw field    (PROJECTION)  (The projection determines which fields will be included or excluded in the results.)
+Projection: {name:1}   means only name allowed   1 = true 0 = fasle
+natours-test> db.tours.find({ $or:[ {price: {$lt:500} },{rating: {$gte: 4.8}} ] },{name:1})
+
+
+//used to drop database
+db.dropDatabase()
+
+//used to drop customer collection
+db.customer.drop()
+
+// updateOne
+kurdistan> db.customer.updateOne({name:"Abdullah"},{$set: {name:"Aland"}})
+
+//updateMany
+kurdistan> db.customer.updateMany({name:"hawkar"},{$set: {age:22}})
+
+
+// deleteOne
+kurdistan> db.customer.deleteOne({name:"Aland"})
+
+//delete first obj when without argument
+kurdistan> db.customer.deleteOne()
+
+// deleteMany
+kurdistan> db.customer.deleteMany({name:"hawkar"})
+
+//delete all
+kurdistan> db.customer.deleteMany()
+
+
+//CURSOR
+kate daley db.hawler.find()  agar datay zorw habe awa find return hamwe naka chwnka CURSOR dagarenetawa wata batch of document 
+ja boya dway awa cursore tr da daneyn bo away gsht dataya bgarenetawa wata cally next batch document 
+wakw 
+
+db.hawler.find().toArray()   lawanaaya la java yan python yan programmy eka syntaxy nwsene aw toArray bgoret balam har haman shta 
+loya lam shewaza data gsht dagarenetawa
+
+//  chan collection habe w nazanm chy
+kurdistan> db.stats()
+{
+  db: 'kurdistan',
+  collections: Long('0'),
+  views: Long('0'),
+  objects: Long('0'),
+  avgObjSize: 0,
+  dataSize: 0,
+  storageSize: 0,
+  indexes: Long('0'),
+  indexSize: 0,
+  totalSize: 0,
+  scaleFactor: Long('1'),
+  fsUsedSize: 165109198848,
+  fsTotalSize: 255040942080,
+  ok: 1
+}
+
+// NESTED DOCUMENT..   agar am objman habe 
+{
+    _id: ObjectId('66a772cb708b6fccb2c4e49b'),
+    name: 'hawkar',
+    subscription: { renewalDate: 'yearly' }
+  }
+
+// bam rega dasman ba renewalDate aga gar sarnj bday string bakar hatwa la katy dot
+
+kurdistan> db.customer.find({"subscription.renewalDate":'yearly'})
+
+
+//WORKING wih ARRAY
+
+kurdistan> db.customer.find()
+[
+  {
+    _id: ObjectId('66a778e9708b6fccb2c4e49c'),
+    address: [ 'London', 'birmingham' ],
+    purchase: [ { name: 'iphone' } ]
+  }
+]
+
+
+//🤔
+kurdistan> db.customer.find({address:'London'})
+[
+  {
+    _id: ObjectId('66a778e9708b6fccb2c4e49c'),
+    address: [ 'London', 'birmingham' ],
+    purchase: [ { name: 'iphone' } ]
+  }
+]
+
+🤔
+kurdistan> db.customer.find({"purchase.name":'iphone'})
+[
+  {
+    _id: ObjectId('66a778e9708b6fccb2c4e49c'),
+    address: [ 'London', 'birmingham' ],
+    purchase: [ { name: 'iphone' } ]
+  }
+]

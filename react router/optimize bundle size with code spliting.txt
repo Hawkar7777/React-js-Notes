@@ -1,0 +1,22 @@
+bundle: JS file containing the entire application code. download the bundel wil load the entire app at once.
+bundle size: amount of js use have to download in order to use application.(one of the most important thing neeed to be optimized).
+Code splitting: Split the bundle in to multiple part(lazy loading)
+
+ 
+ema la terminal danwsen npm run build 
+saerakay index.html 500kb baraw sara jare wa haya 
+
+
+ema deyn componenty routakanman ex:HomePage Product.. ba sheway lazy import dakayn
+
+1- const HomePage = lazy(import "./pages/HomePage")   lazy prvided by react import and suspense by js
+
+
+2-  <BrowserRouter>
+	<Suspense fallback={<SpinnerFullPage />}>
+			.....
+
+	</Suspense> 
+    </BrowserRouter>
+
+dwaya bnwsa npm run build dabene split bwa size kamy krdwa bas yakam jar download awe etr naa

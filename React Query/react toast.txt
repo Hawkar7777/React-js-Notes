@@ -1,0 +1,31 @@
+npm i react-hot-toast
+
+
+ama la jey alert bo jwany
+
+add to app self cloasing .
+
+
+<Toaster 
+position='top-center'
+gutter={12}
+containerStyle={{margin:'8px'}}
+toastOptions: {
+onSuccess: {
+duration:3000
+},
+onError: {
+duration:5000
+},
+style: {
+maxWidth:'500px',
+padding:'16px 24px',
+fontSize:'16px',
+color:'var(--color-brand-200)',
+backgroundColor:'var(--color-brand-100)'
+}
+}
+/>
+
+
+boya atwanen replacey alert bkayn lo nmwna toast.error(err.message) toast.success(..)

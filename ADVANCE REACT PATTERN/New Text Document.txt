@@ -1,0 +1,19 @@
+The createPortal function in React is used to render a component or element outside of the current component's DOM hierarchy. This is especially useful when you want to render elements like modals, tooltips, or dropdowns that are visually detached from their parent component.
+
+How createPortal Works:
+By default, React components render into the DOM where they are called. However, using createPortal, you can render a component in a different part of the DOM. The typical use case is for rendering modals or other UI elements that should appear at the top of the DOM (e.g., outside of scrolling areas or overflow-hidden containers).
+
+function Modal({ children }) {
+  return ReactDOM.createPortal(
+    <div className="modal">
+      {children}
+    </div>,
+    document.getElementById("modal-root") // Step 4: Specify where the modal should be rendered
+  );
+}
+
+
+amana zaxma la dom am modala direct childy bodya 
+
+
+balam la component shweny xoyaty🥰🥰

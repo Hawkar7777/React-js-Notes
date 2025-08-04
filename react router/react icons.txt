@@ -1,0 +1,5 @@
+npm i react-icons
+
+tanha waya import dakay wakw component bakar de wata wa esh aka
+
+check out documentation

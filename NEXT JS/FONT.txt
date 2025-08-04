@@ -1,0 +1,16 @@
+you can use every font in next js its so easy 😍
+// import
+
+import {Josefin_Sans} from "next/font/google"
+
+ const josefin = Josefin_Sans({
+
+	subset:["latin"],
+	display:"swap"
+			     })
+
+//dwaya wakw class name Bakare bena 
+
+<body className={` ${josefin.className}`}
+
+

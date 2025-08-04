@@ -1,0 +1,44 @@
+in order to use that we have three step
+1- create route 
+2- link the route
+3- useParams
+
+
+// BAM REGA DATA DAXAYNA URL w access dakayn la page ka
+
+create
+<Route path='city/:id' element={<City />} />
+
+
+link
+const {name,id} = city;
+<Link to=`${id}`> </Link>
+
+const x = useParams()
+console.log(x)
+{id:'23112'}
+
+so destructure
+const {id} = useParams()
+
+
+QUERY STRING
+
+esa ema Link peshw denen ama zyad dakayn
+
+<Link to=`${id?lat=${position.lat}&lng={position.lng}}`> </Link>
+
+esa ama data axata url wata variablakan
+
+then we can access and update every where cause of useSearchParams
+
+const [searchParams,setSearchParams] = useSearchParams()
+{lat:'1213',lng:'21323'}
+
+let lat= searchParams.get("lat")
+let lng = searchParams.get("lng")
+
+
+
+and we can update use 
+setSearchParams({lat:'2134',lng:'346'})

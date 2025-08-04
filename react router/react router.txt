@@ -1,0 +1,30 @@
+npm i react-router-dom
+
+
+function App(){
+return <BrowserRouter>
+	<Routes>
+	<Route index  element={<HomePage />} />
+	<Route path='product' element={<Product />} />
+	<Route path='*' element={<PageNotFound />} />
+	</Routes>	
+      </BrowserRouter>
+}
+
+
+jyawazy <Link> lagal <NavLink> awaya ka NavLink awaya ka active class dada ka datwany style pebay for which page is currently visited in
+function HomePage(){
+return <div>
+	<Link to='/pricing'>Pricing</Link>	
+</div>
+}
+
+
+NESTED ROUTE
+
+<Route path='app' element={<AppLayout />}>
+	<Route index element={<City />}/>
+	<Route path='country' element={<Country/>}/>
+<Route>
+
+we use <Outlet />  its like children 

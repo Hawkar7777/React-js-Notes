@@ -1,0 +1,40 @@
+import Link from 'Next/link'
+
+<Link href='/'>Home</Link>
+
+
+
+-----------------------------------------------------------
+
+dabe ella layout.js bwne habe gar nabe xoy drwsy daka
+
+// ama la pagekany ka
+export const metadata = {
+title:"the wild oasis"
+}
+
+//ama la layout.jsy root
+export const metadata = {
+	title: {
+	       template:"%s / The Wild Oasis"
+	       default:"Welcome / The Wild Oasis"
+	       }
+	description:"etr wasf ama bo search engine basha"
+}
+
+export default RootLayout({children}){
+return <html lan='en'>
+		<body>
+			<header>
+				<Logo />
+				<Navigation />	
+			<header>
+
+			<main>
+			{children}
+			<main>
+			<footer>copyright</footer>
+
+		<body>
+       </html>
+}

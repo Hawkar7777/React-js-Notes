@@ -1,0 +1,29 @@
+programmatic navigation means to move new url without user have to click on any link like form
+
+
+localhost/app/form
+
+const navigate = useNavigate(
+kate click lamay xwar dakay datbat bo aw urly sarawa 
+ <Button onClick={navigate(form)}>Go</Button>
+
+
+agar -1 daney awa yak step dagaretawa dwa
+
+
+
+
+amay baskra bawa w imperative waya balam amay xwar baw nyaw la hande halat bakar de w declarative way
+
+
+
+la project kabra dw bash habw city w country kabra ayawe city default be  TAB3AN  AMA NAVIGATE LA NESTED ROUTE ESFADAY HAYA 😲😲😲😲😲😲😲😲
+<Route path='app' element={<AppLayoiut />}>
+
+kate clicky la garanawa dakrd nay dakrd replace da anre boya beka  (navigate redirect to City Route)
+<Route index element={<Navigate replace to='city' />} />
+
+<Route path='city' element={<City />}
+<Route path='country' element={<Country/>}
+
+</Route>

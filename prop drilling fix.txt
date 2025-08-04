@@ -1,0 +1,2 @@
+1- component composition 
+	means use children prop or just prop

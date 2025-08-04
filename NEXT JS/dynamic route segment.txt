@@ -1,0 +1,10 @@
+we declare a folder for example we have a folder called cabins and inside that we have a lot of link we want when clicked it goes the id of that
+
+so we use a nested folder but in square bracket [cabinid] and inside that we declare page.js so it has access to params
+
+export default async function Page({params}){
+const cabin = await getCabin(params.cabinid);
+}
+
+
+params  => {cabinid:'1'}

@@ -1,0 +1,26 @@
+render happen cause render of parent component 
+state change and context change..
+
+bo context kate parent bo nmwna App re render dabe aw kata amesh re render dabe chwnka valueakay obj  ja bo away re lawa bgren dabe useMemo bakar benen bo value context
+aw kata hokar context change nabe.
+
+children prop is suprising always use because its created then passed so it dont need create in all render
+
+in short use children prop..
+
+
+memo used to preserve wasted render of component 
+useMemo used to presereve wasted render of object
+we know {} != {} in js cause they have different reference react see that as new prop when we pass so wee need wrap around object with use memo
+and also like useEffect has dep array
+
+const obj = useMemo( () => return {name:'hawkar'},[])
+
+useCallback are used with function cause also function like obj..
+
+const achive  = useCallback(function handlePost(){
+
+},[])
+
+
+setter function does not need pass as dep array cause react guaranty that its not changed

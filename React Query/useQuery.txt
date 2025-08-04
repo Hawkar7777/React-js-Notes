@@ -1,0 +1,20 @@
+we can use query key for later retrive data from cache
+
+queryFN responsible to fetch data frpm API
+
+const x = useQuery({
+queryKey:['cabin'],
+queryFn:fetch('ww')
+})
+
+
+console.log(x)
+
+isLoading isError w status w amana lamaya
+[{...}]
+
+const {isLoading,data:cabins,error} = x
+
+if(isLoading)return <Spinner />
+
+{datas.map(data =>)}

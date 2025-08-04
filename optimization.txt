@@ -1,0 +1,40 @@
+things cause to re render
+1- state
+2- context
+3- render parent component
+
+prop nabeta hoy re render (toze lughza)
+
+always use children (suprise you) 
+
+memo for Component
+useMemo for object
+useCallback for function
+
+memo heche pe nakre bo state balkw bo propa as we know.. wata prop bgore re render abe bo aw child componenty parenta
+useMemo and useCall back have dependency array agar gora re render abe gar na na
+
+
+setter function automatically memorized no need that..
+
+
+optimize context lam katana 
+
+1-gar state peweste ba update be
+2- gar context have too many consumer 
+3- the app is slow
+
+optimize bundle size using lazy load mean code splitting
+
+
+
+const HomePage = lazy(() => import('./src/HomePage'))
+
+suspense la sarwe routes da aney
+<suspense fallback={<LoadingFullPage />}>
+<Routes>
+</Routes>
+</suspense>
+
+
+

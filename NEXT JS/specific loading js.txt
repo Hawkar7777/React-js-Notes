@@ -1,0 +1,3 @@
+ema azanen loading js man haya la root ka ama globala bo away specific man habe la naw haman folder aykayn
+
+bo nmwna la naw foldere cabin loading.js ta3ref dakayn

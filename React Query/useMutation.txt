@@ -1,0 +1,48 @@
+mutation ba manay goren wata btawe shte bgore bo nmwna btawe shte delete kaya la DB
+
+esa ema amanawe cabin delete kayn...
+
+export async function deleteCabin(id){
+const {data,error} = await supabase.from('cabins').delete().eq('id',id);
+
+if(error){
+console.error(error)
+throw new Error("Cabin could not be deleted")
+}
+
+}
+
+
+esa ema lo nmwna damanawe ka click kra la buttone delete eshaka bkre delete bkre means..
+
+
+// dabe invalidate daneyn bo away dwbra fetchy data bka means ui update be
+const {isLoading:isDeleting,mutate} = useMutation({
+muattionFn:deleteCabin,
+})
+
+wata..
+
+
+const queryClient = useQueryClient()
+
+const {isLaoding:isDeleting,mutate} = useMutation({
+mutationFn:deleteCabin,
+onSuccess: () => {
+
+alert('cabin successfully deleted')
+
+queryClient.invalidateQueries({
+queryKey:['cabin],
+})
+
+},
+
+onError:(err) => alert(err.message)
+
+})
+
+
+<button onClick={mutate(cabinId)}></button>
+
+

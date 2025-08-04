@@ -1,0 +1,19 @@
+const router = createBrowserRouter([
+{
+element:<AppLayout />,
+errorElement:<Error />, 👈🏻
+children: [
+{
+path:'/',
+element:<Menu />,
+errorElement:<Error />
+},
+]
+
+EACH ERROR HAPPEN BUBBLE UP TO PARENT THATS WHY WE DEFINE IN PARENT
+
+
+function Error(){
+const error = useRouteError()
+return <p>{error.data || error.message}<p>
+}

@@ -1,0 +1,101 @@
+// import { useEffect, useState } from "react";
+
+// type Color = "red" | "green";
+// type ButtonProps = {
+//   backgroundColor?: Color;
+//   fontSize?: number;
+//   pillShape?: boolean;
+//   textColor?: Color;
+//   padding?: [number, number, number, number];
+// };
+
+// type ButtonProps = {
+//   style: React.CSSProperties;
+// };
+// type ButtonProps = {
+//   borderRadius?: Record<string, number>;
+// };
+// type ButtonProps = {
+//   onClick: () => void;
+// };
+// type ButtonProps = {
+//   onClick: (age: number) => number;
+// };
+
+// type ButtonProps = {
+//   children: React.ReactNode;
+// };
+
+// type ButtonProps = {
+//   setCount: React.Dispatch<React.SetStateAction<number>>;
+// };
+
+// type ButtonProps = React.ComponentPropsWithoutRef<"button"> & {
+//   customColor?: string;
+// };
+
+// “Give me all the valid props that a regular HTML <button> element can accept (like onClick, disabled, type, etc.) — but exclude the ref prop.”
+
+// function MyButton({ customColor, ...rest }: ButtonProps) {
+//   return (
+//     <button
+//       style={{ backgroundColor: customColor }}
+//       {...rest} // pass all other valid button props
+//     />
+//   );
+// }
+
+// bo type tr keshay nya tyepscrip is automatically choose but katte for example user objecta dayma sarat nulla dway data yat boya dabe bam shewaza be
+// const [user, setUser] = useState<{ name: string; age: number } | null>(null);
+// user?.name
+
+// no hane shte tresh waya lo nmwna useRef
+// const ref = useRef<Element>(null)
+
+// bo nmwna ema amanawe nawe button la array dyare kayn boya abe aw arraya wa lekayn data zyaw nakre boya la regay typescript akre dabe ba readonly
+
+// const buttonName = ["click", "click me "] as const;
+
+// bo nmwna user w guest man haya guest nawe nya boya bam shewaza awa la dabayn
+
+// type User = {
+//   name: string;
+//   sessionid: number;
+// };
+
+// type Guest = Omit<User, "name">;
+
+// gar as ButtonColor da naney awa string yan null abe balam bawa har awana abe
+// type ButtonColor = "red" | "blue";
+// useEffect(function () {
+//   const previousButonColor = localStorage.getItem("buttonColor") as ButtonColor;
+// }, []);
+
+// GENERIC
+// relationship between input and output when ever input what is thing return that  number return number strin return string
+// function convertCurrency<T>(value: T): T[] {
+//   return [value];
+// }
+// convertCurrency(5);
+// convertCurrency("Hello");
+
+// lera type count che bnere abe count historysh awa bnere
+// type ButtonProps<T> = {
+//   count: T;
+//   countHistory: T[];
+// };
+
+// export default function Button<T>({ setCount }: ButtonProps<T>) {
+//   return <button>Button</button>;
+// }
+
+// hane jar hane variable haya amanawe la shwene kash bakare benen  achen folder drws akayn la dar ba nawe lib lanaw awa types.ts  bo nmwna amay tyaya
+// export type Color = "red" | "green";
+
+// dway import dakayn bam shewa type bxa bardam bo away bzane type script
+
+// import {type Color} "@/lib/types"
+
+export default function Button() {
+  return <button>Button</button>;
+}

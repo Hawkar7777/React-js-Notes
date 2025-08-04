@@ -1,0 +1,23 @@
+agar pathakan wakw yak bwn awa highlight ka 
+import {usePathname} from "next/navigation"
+
+const navLinks  = [
+{name:"home",href:'/account',icon:<HomeIcon />},
+{..}
+]
+
+
+
+const pahtnmae = usePathname()
+
+navLinks.map(link => 
+<li>
+<Link 
+href={link.href}
+className='
+
+${agar pathname === link.href:"bg-red-900":""}
+'></Link>
+</li>
+)
+

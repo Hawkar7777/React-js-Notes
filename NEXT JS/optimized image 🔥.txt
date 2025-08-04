@@ -1,0 +1,16 @@
+we achive this by this
+
+import Image from "next/image"
+
+//also we import image then put src in next js
+import logo from @/app/public/logo
+
+<Image 
+src={logo} 
+quality={100} // ama zor zaxma 
+placeholder='blur' // ama talxa la katy loading awal
+fill
+width='60'
+height='60'
+alt='the wild oasis logo'
+/>

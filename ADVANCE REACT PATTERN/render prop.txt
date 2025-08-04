@@ -1,0 +1,37 @@
+import React, { useState } from 'react';
+
+function App() {
+  // Step 1: Define the Toggle component using a function declaration
+  function Toggle({ render }) {
+    const [isOn, setIsOn] = useState(false);
+
+    function toggle() {
+      setIsOn(!isOn);
+    }
+
+    // Step 2: Use the render prop function to return UI
+    return (
+      <div>
+        {render(isOn, toggle)}
+      </div>
+    );
+  }
+
+  // Step 3: Use Toggle component and pass a render prop
+  return (
+    <div>
+      <Toggle
+        render={function(isOn, toggle) {
+          return (
+            <div>
+              <p>{isOn ? 'The switch is ON' : 'The switch is OFF'}</p>
+              <button onClick={toggle}>Toggle</button>
+            </div>
+          );
+        }}
+      />
+    </div>
+  );
+}
+
+export default App;

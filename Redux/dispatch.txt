@@ -1,0 +1,11 @@
+import { useDispatch } from "react-redux";
+import { createCustomer } from "./customerSlice";
+
+
+  const dispacth = useDispatch();
+
+  function handleClick() {
+    if (!fullName || !nationalId) return;
+
+    dispacth(createCustomer(fullName, nationalId));
+  }

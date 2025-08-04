@@ -1,0 +1,19 @@
+in app we declare  not-found.js 
+
+ema bo nmwna la / amayn wata la halaty esa localhost:3000  deyn shte anwsen ka bwne nabe wakw  localhost:3000/test
+
+etr am errora run dabe
+
+
+function NotFound(){
+return <Link href='/'>Back to home<Link>
+}
+
+
+
+
+balam ashtwanen ba dase dayneyn wata manually wakw kate fetchy data akayn gar nayhena error drws bw awa 
+import notFound from "next/navigation"
+if(error)
+notFound()
+

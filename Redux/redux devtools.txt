@@ -1,0 +1,8 @@
+is three step:
+
+1) download redux devtools extension from googl
+2) npm i redux-devtools-extension
+3) wrap around applyMiddlware with composeWithDevtools
+
+composeWithDevtools(applyMiddlware(thunk))
+ 

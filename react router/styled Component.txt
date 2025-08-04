@@ -1,0 +1,59 @@
+npm i styled-components
+
+vs code styled component extension
+
+const StyledApp = styled.div`
+color:red;
+`
+---------------------------------------------------------------------------------------
+
+//GlobalStyles
+
+we make a file called GloablStyles.js hamw global stylakan daxayna awe
+
+
+const GlobalStyle = createGlobalStyle`
+:root {
+--color-brand-50:#fff;
+}
+`
+
+export default GlobalStyle;
+
+then in App we add as sibling with App like
+
+<>
+<GlobalStyle />
+<StyledApp></StyledApp>
+</>
+
+----------------------------------------------------------------------------------------
+// css function and prop   wa as diary daka chy be htmlakay
+
+agar la dar wistman css bakar benen (calculation expression amana habw awa css function Bakare bena bam shewaza)
+
+const Text = styleds.h1`
+${(props) => props.as === 'h1' && css`font-size:20px;`}
+
+${(props) => props.as === 'h2' && css`font-size:18px`}
+
+`
+
+<Text as='h1' />
+<Text as='h2' /> 
+
+-----------------------
+H1.defaultProps = {
+variations:'medium'
+}
+
+
+-----------------------------------------------------------------------------------------
+//design 3rd party library
+
+const StyledNav = styled(NavLink)`
+color:red
+`
+
+
+

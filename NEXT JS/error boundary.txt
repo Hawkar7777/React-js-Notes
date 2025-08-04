@@ -1,0 +1,16 @@
+we declare error in in app any error happen will render here 
+
+but the caught error in render and it cant catch error in layout.js in app i mean
+if we want to catch that then we might want declare global-error.js
+
+dabe use client be
+
+"use client"
+
+export default function Error({error,reset}){
+return <div>
+<h1><something went wrong/h1>
+<p>{error.message}</p>
+<button onClick={reset}>Try again</button>
+</div>
+}

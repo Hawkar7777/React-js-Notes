@@ -1,0 +1,15 @@
+sometime we dont want entire page show loading we know if we use loading.js if there are datafetching or something that make a loading 
+it cause the entire page show loading ..
+
+bo nmwna
+
+
+lera text haya w la xwary aw data fetch e pewest naka loading pshan da la textakata bas la data fetch
+
+loya suspense ba dawry amay xwar yanen..
+
+<p>our cabin is..</p>
+
+<Suspense fallback={<Spinner/>}>
+<CabinList />
+</Suspense>
