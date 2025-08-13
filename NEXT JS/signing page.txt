@@ -1,0 +1,48 @@
+yayn app/login/page.js drws dakayn w dabe client nabe ema azanen interactivity abe client be balam ama dabe client nabe
+
+
+<form action={signInAction}>
+        <SignInButton />
+</form>
+
+yayn la naw auth pages ta3ref dakayn 
+
+import NextAuth from "next-auth";
+import Google from "next-auth/providers/google";
+
+const authConfig = {
+  providers: [
+    Google({
+      clientId: process.env.AUTH_GOOGLE_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+    }),
+  ],
+  callbacks: {
+    authorized({ auth, request }) {
+      return !!auth?.user;
+    },
+  },
+  pages: {
+    signIn: "/login",
+  },
+};
+
+export const {
+  auth,
+  signIn,
+  signOut,
+  handlers: { GET, POST },
+} = NextAuth(authConfig);
+
+
+dway deyn la naw _lib/actions.js
+ama hamesha dabe use server be 
+
+"use server";
+import { signIn } from "./auth";
+
+export async function signInAction() {
+  return await signIn("google", { redirectTo: "/account" });
+}
+
+

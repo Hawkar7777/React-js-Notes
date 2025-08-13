@@ -1,0 +1,42 @@
+saerka middle ware bakar denen wake protect route
+
+la dare dar la root dare app middleware.js
+
+bo nmwna
+
+kate ka user chwa /account ba redirect ka bo /about ama nmwnayaka bo tegashtn
+import { NextResponse } from "next/server";
+export async function middleware(request) {
+  return NextResponse.redirect(new URL("/about", request.url));
+}
+
+export const config = {
+  matcher: ["/account"],
+};
+
+
+amay sar tanha nmwnayak bw esa bo  authorization bakare denen
+
+import { auth } from "./app/_lib/auth";
+export const middleware = auth;
+
+export const config = {
+  matcher: ["/account"],
+};
+
+la auth.js
+la dway provider ta3refe callbacks dakayn
+
+const authConfig = {
+  providers: [
+    Google({
+      clientId: process.env.AUTH_GOOGLE_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+    }),
+  ],
+  callbacks: {
+    authorized({ auth, request }) {
+      return !!auth?.user;
+    },
+  },
+};

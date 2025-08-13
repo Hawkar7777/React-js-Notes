@@ -1,0 +1,47 @@
+you can see documentation auth.js
+
+pesha lanaw .env.local
+
+NEXTAUTH_URL=http://localhost:3000/
+NEXTAUTH_SECRET=UKQjXSbOmz9TeH9vLGDC9JWLxMCn9ftsExvBBuScckSsTX7Lj2yvdOp23GI
+
+NEXTAUTH_SECRET ba dle xoman generate akayn bo nmwna generate NEXTAUTH_SECRET la google bnwsa ..
+
+
+so we use google so we need setup google developer console 
+we setup a project in nav we see
+
+Api & Servicess inside that wee need setup these (OAuth consent screen dway aw Credentail)
+
+
+dway tawaw bwn ama ba das yat .env.local dayne
+
+AUTH_GOOGLE_ID=79065938596-6gu787n43h9a6rdt7mivq6kl76e61883.apps.googleusercontent.com
+AUTH_GOOGLE_SECRET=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
+
+dway bro _lib auth.js 
+
+import NextAuth from "next-auth";
+import Google from "next-auth/providers/google";
+
+const authConfig = {
+  providers: [
+    Google({
+      clientId: process.env.AUTH_GOOGLE_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+    }),
+  ],
+};
+
+export const {
+  auth,
+  handlers: { GET, POST },
+} = NextAuth(authConfig);
+
+dway la app/api/auth/[...nextauth]/route.js
+export { GET, POST } from "@/app/_lib/auth";
+
+
+atwane la url sayry bkay
+
+http://localhost:3000/api/auth/signin

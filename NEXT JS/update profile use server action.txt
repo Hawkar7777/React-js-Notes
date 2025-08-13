@@ -1,0 +1,35 @@
+in actions.js
+
+we define
+
+
+export async function updateGuest(formData) {
+  const session = await auth();
+  const nationalID = formData.get("nationalID");
+  const [nationality, countryFlag] = formData.get("nationality").split("%");
+
+  if (!/^[a-zA-Z0-9]{6,12}$/.test(nationalID)) {
+    throw new Error("Please provide a valid national id");
+  }
+
+  const updateData = { nationalID, countryFlag, nationality };
+
+  const { data, error } = await supabase
+    .from("guests")
+    .update(updateData)
+    .eq("id", session.user.guestId);
+
+  if (error) {
+    throw new Error("Guest could not be updated");
+  }
+
+  // ama revalidate hamana time and these we use these cause we want update after updated 
+  revalidatePath("account/profile");
+}
+
+<form  action={updateGuest}>
+..
+</form>
+
+
+

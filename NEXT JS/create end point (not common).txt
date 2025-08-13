@@ -1,0 +1,31 @@
+Ama zor baw nya balam bezana chwnka esa SAserver action( bakar de)
+create api end point  with route handler
+
+
+http://localhost:3000/api/cabins/1
+
+achen folder drws akayn ba nawe api/cabins/[cabinId]/route.js
+
+import { getBookedDatesByCabinId, getCabin } from "@/app/_lib/data-service";
+
+export async function GET(request, { params }) {
+  const { cabinId } = params;
+
+  try {
+    const [cabin, bookedDates] = await Promise.all([
+      getCabin(cabinId),
+      getBookedDatesByCabinId(cabinId),
+    ]);
+    return Response.json({ cabin, bookedDates });
+  } catch {
+    return Response.json({ message: "cabin not found" });
+  }
+}
+
+
+
+{"cabin":{"id":1,"created_at":"2025-08-09T09:44:43.688641+00:00","name":"001","maxCapacity":2,"regularPrice":250,"discount":50,"description":"Nestled deep in a tranquil forest, this cozy wooden cabin offers the perfect escape from the noise of everyday life. Surrounded by towering pines and the soothing sounds of nature, it blends rustic charm with modern comfort. Large windows invite golden sunlight in, while the crackling fireplace creates a warm, inviting atmosphere. Ideal for romantic getaways, quiet retreats, or outdoor adventures, it’s your private hideaway in the heart of the woods.","image":"https://vczmwixxoahsquilxuqz.supabase.co/storage/v1/object/public/cabin-images/cabin-001.jpg"},"bookedDates":["2025-08-09T21:00:00.000Z","2025-08-10T21:00:00.000Z","2025-08-11T21:00:00.000Z","2025-08-12T21:00:00.000Z","2025-08-13T21:00:00.000Z"]}
+
+
+
+{"message":"cabin not found"}

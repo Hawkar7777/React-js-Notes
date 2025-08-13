@@ -1,0 +1,44 @@
+export async function updateReservations(formData) {
+  const session = await auth();
+  if (!session) throw new Error("Please Login Credentain");
+
+  const guestBookings = await getBookings(session.user.guestId);
+  const guestBookingIds = guestBookings.map((booking) => booking.id);
+
+  const bookingid = Number(formData.get("bookingid"));
+  const numGuests = Number(formData.get("numGuests"));
+  const observations = Number(formData.get("observations").slice(0, 1000));
+
+  if (!guestBookingIds.includes(bookingid)) {
+    throw new Error("You are not allowed for these operations");
+  }
+
+  if (!numGuests || !observations) return;
+
+  const updatedFields = { numGuests, observations };
+
+  const { data, error } = await supabase
+    .from("bookings")
+    .update(updatedFields)
+    .eq("id", bookingid);
+
+  if (error) {
+    console.error(error);
+    throw new Error("Booking could not be updated");
+  }
+
+  revalidatePath("/account/reservations");
+  revalidatePath(`/account/reservations/edit/${bookingid}`);
+
+  redirect("/account/reservations");
+}
+
+
+
+ <form
+        action={updateReservations}
+        className="bg-primary-900 py-8 px-12 text-lg flex gap-6 flex-col"
+      >
+        <input type="hidden" name="bookingid" defaultValue={bookingId} />
+
+</form>

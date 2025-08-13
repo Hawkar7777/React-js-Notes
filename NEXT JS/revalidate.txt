@@ -3,6 +3,7 @@ zor rwn nya shexw bmene
 
 xot bro bo cache la next js bgare
 
+
 export const revalidate = 0;
 noStore()
 

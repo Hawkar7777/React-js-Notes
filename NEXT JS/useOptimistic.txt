@@ -1,0 +1,47 @@
+ama det ui xera delete dakat agar la back sarkawtw bw ok balam agar na awa return ui elete kraw daka
+
+ama wakw dispatch waya optimistincDelete
+
+"use client";
+import { useOptimistic } from "react";
+import { deleteReservation } from "../_lib/actions";
+import ReservationCard from "./ReservationCard";
+export default function ReservationList({ bookings }) {
+  const [optimisticBookings, optimistincDelete] = useOptimistic(
+    bookings,
+    (curBookings, bookingId) => {
+      return curBookings.filter((booking) => booking.id !== bookingId);
+    }
+  );
+
+  async function handleDelete(bookingId) {
+    optimistincDelete(bookingId);
+    await deleteReservation(bookingId);
+  }
+
+  return (
+    <ul className="space-y-6">
+      {optimisticBookings.map((booking) => (
+        <ReservationCard
+          onDelete={handleDelete}
+          booking={booking}
+          key={booking.id}
+        />
+      ))}
+    </ul>
+  );
+}
+
+
+
+
+  function handleDelete() {
+    const isDelete = confirm("Are you sure want delete?");
+    if (!isDelete) return;
+    startTransition(() => onDelete(bookingId));
+  }
+
+
+    <button
+      onClick={handleDelete}
+	</button>

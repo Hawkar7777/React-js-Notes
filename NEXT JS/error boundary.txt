@@ -14,3 +14,13 @@ return <div>
 <button onClick={reset}>Try again</button>
 </div>
 }
+
+// kaka kate uer shte le ada la ur found nya error naygre abe declare amam bkay
+not-found.js
+
+wa bo nmwna kate data la API war dagren gar bwne nabw datwanen la catch block ama daneyn
+
+notFound()
+
+ba kwrte am dwana ba ba yakawa bn 
+not-found.js w notFound() hardwke bakar bena
